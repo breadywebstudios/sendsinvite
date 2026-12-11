@@ -225,6 +225,7 @@ window.SITE_PHOTOS = {"b2c6f55335f8441430ae5f4abdbb9f1a":"photos/real-01-wedding
       if (mode !== 'newpass') form.appendChild(el('label', { class: 'signin-field' }, [el('span', { text: 'Email' }), el('input', { type: 'email', name: 'email', autocomplete: 'email', required: '', inputmode: 'email' })]));
       if (mode !== 'forgot') form.appendChild(el('label', { class: 'signin-field' }, [el('span', { text: mode === 'newpass' ? 'New password' : 'Password' }), el('input', { type: 'password', name: 'password', autocomplete: mode === 'in' ? 'current-password' : 'new-password', required: '', minlength: '8' })]));
       if (mode === 'up') form.appendChild(el('p', { class: 'signin-hint', text: 'Use at least 8 characters.' }));
+      if (mode === 'up') { var cl = el('label', { class: 'signin-consent' }); cl.style.cssText = 'display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 10px;text-align:left'; cl.innerHTML = '<input type="checkbox" name="consent" style="width:18px;height:18px;flex:none;margin-top:2px"><span>I agree to the <a href="/policies.html#privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/policies.html#terms" target="_blank" rel="noopener">Terms</a>.</span>'; form.appendChild(cl); }
       var msg = el('p', { class: 'signin-msg' + (noteBad ? ' bad' : ''), role: 'status', text: note }); msg.hidden = !note; form.appendChild(msg);
       var btn = el('button', { class: 's-btn primary signin-go', type: 'submit', text: busy ? 'One moment…' : c.b }); btn.disabled = busy; form.appendChild(btn);
       var links = el('div', { class: 'signin-links' });
@@ -237,6 +238,7 @@ window.SITE_PHOTOS = {"b2c6f55335f8441430ae5f4abdbb9f1a":"photos/real-01-wedding
         var email = form.email ? form.email.value.trim() : '', pw = form.password ? form.password.value : '';
         var fail = function (m) { busy = false; note = m; noteBad = true; renderLogin(root); };
         if (form.email && !/^\S+@\S+\.\S+$/.test(email)) return fail('Enter your email address.');
+        if (mode === 'up' && form.consent && !form.consent.checked) return fail('Please tick the box to agree to the Privacy Policy and Terms.');
         if (form.password && pw.length < (mode === 'in' ? 1 : 8)) return fail(mode === 'in' ? 'Enter your password.' : 'Use at least 8 characters for the password.');
         busy = true; note = ''; renderLogin(root);
         var req;
